@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic color palette */
+    --background: 240 30% 98%;
+    --foreground: 240 60% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 60% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 60% 10%;
+    
+    /* Primary - Electric Blue */
+    --primary: 210 100% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 210 100% 70%;
+    
+    /* Secondary - Neon Pink */
+    --secondary: 320 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Accent - Soft Aqua */
+    --accent: 180 100% 50%;
+    --accent-foreground: 240 60% 10%;
+    
+    /* Deep Indigo Base */
+    --base: 240 44% 18%;
+    
+    --muted: 240 20% 96%;
+    --muted-foreground: 240 10% 40%;
+    --border: 240 20% 88%;
+    --input: 240 20% 88%;
+    --ring: 210 100% 56%;
+    --radius: 1rem;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 56%), hsl(320 100% 50%), hsl(180 100% 50%));
+    --gradient-subtle: linear-gradient(180deg, hsl(240 30% 98%), hsl(240 20% 96%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100% / 0.9), hsl(240 30% 98% / 0.9));
+    
+    /* Glassmorphism */
+    --glass-bg: hsl(0 0% 100% / 0.7);
+    --glass-border: hsl(240 20% 88% / 0.3);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(210 100% 56% / 0.3);
+    --shadow-3d: 0 10px 30px -10px hsl(240 44% 18% / 0.3), 0 4px 6px -2px hsl(240 44% 18% / 0.1);
+    --shadow-neon: 0 0 20px hsl(320 100% 50% / 0.5);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 240 44% 10%;
+    --foreground: 240 20% 98%;
+    --card: 240 40% 14%;
+    --card-foreground: 240 20% 98%;
+    --popover: 240 40% 14%;
+    --popover-foreground: 240 20% 98%;
+    
+    --primary: 210 100% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 210 100% 70%;
+    
+    --secondary: 320 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 180 100% 50%;
+    --accent-foreground: 240 60% 10%;
+    
+    --base: 240 44% 18%;
+    
+    --muted: 240 30% 20%;
+    --muted-foreground: 240 10% 70%;
+    --border: 240 30% 20%;
+    --input: 240 30% 20%;
+    --ring: 210 100% 56%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 56%), hsl(320 100% 50%), hsl(180 100% 50%));
+    --gradient-subtle: linear-gradient(180deg, hsl(240 44% 10%), hsl(240 40% 14%));
+    --gradient-card: linear-gradient(135deg, hsl(240 40% 14% / 0.9), hsl(240 44% 10% / 0.9));
+    
+    --glass-bg: hsl(240 40% 14% / 0.7);
+    --glass-border: hsl(240 30% 20% / 0.3);
+    
+    --shadow-glow: 0 0 40px hsl(210 100% 56% / 0.4);
+    --shadow-3d: 0 10px 30px -10px hsl(210 100% 56% / 0.3), 0 4px 6px -2px hsl(320 100% 50% / 0.2);
+    --shadow-neon: 0 0 20px hsl(320 100% 50% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-3d {
+    box-shadow: var(--shadow-3d);
+  }
+  
+  .neon-border {
+    @apply border-2 border-secondary;
+    box-shadow: var(--shadow-neon);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+  
+  .smooth-transition {
+    transition: var(--transition-smooth);
+  }
+  
+  .bounce-transition {
+    transition: var(--transition-bounce);
+  }
+}
